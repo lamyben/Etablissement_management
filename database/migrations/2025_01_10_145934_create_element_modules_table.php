@@ -1,0 +1,37 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::create('element_modules', function (Blueprint $table) {
+            $table->id();
+            $table->string('nom');
+            $table->integer('pourcentage');
+            $table->unsignedBigInteger('module_id');
+            $table->foreign('module_id')
+                ->references('id')
+                ->on('modules');
+            $table->unsignedBigInteger('professeur_id');
+            $table->foreign('professeur_id')
+                ->references('id')
+                ->on('professeurs');
+            $table->timestamps();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('element_modules');
+    }
+};
